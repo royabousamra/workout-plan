@@ -1,5 +1,5 @@
-// Offline cache for My Strength Plan (build 88bb292401)
-const CACHE = "workout-plan-88bb292401";
+// Offline cache for My Strength Plan (build 609a6af5e6)
+const CACHE = "workout-plan-609a6af5e6";
 const CORE = ["./", "./my-workout-plan.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", e => {

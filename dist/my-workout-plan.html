@@ -859,9 +859,9 @@ const FIG = (function () {
       tm: [2.4, 0.3, 1.3, 0.5], tl: ["Push hips back slowly", "", "Squeeze glutes to stand", ""]
     },
     "Overhead triceps extension": {
-      a: {hip: [198, 153], t: 0, f: [203, 254], arm: [170, 172], armFront: true},
-      b: {hip: [198, 153], t: 0, f: [203, 254], arm: [170, 335], armFront: true},
-      pf: S => db([S.armN.e[0], S.armN.e[1] + 14], 90), glow: ["arm"], ge: 0.5,
+      a: {hip: [198, 153], t: 0, f: [203, 254], arm: [176, 178], armFront: true},
+      b: {hip: [198, 153], t: 0, f: [203, 254], arm: [176, 335], armFront: true},
+      pf: S => { const e = S.armN.e, a = angOf(S.armN.j, e); return db(e, a, 1.05); }, glow: ["arm"], ge: 0.5,
       tm: [2.2, 0.3, 1.1, 0.5], tl: ["Lower behind your head slowly", "", "Straighten, elbows stay still", ""]
     },
     "Plank": {
@@ -1094,16 +1094,25 @@ const FIG = (function () {
       tl: ["Curl to your shoulders", "Press straight overhead", "Lower to your shoulders", "Lower slowly to your sides"]
     },
     "Band face pull": {
-      a: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], hd: [212, 92], hd2: [208, 92], ab: -1, as: 0.98},
-      b: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], hd: [164, 80], hd2: [160, 82], ab: -1, as: 0.8},
-      pb: () => `<rect x="332" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="326" y="82" width="10" height="12" rx="2" fill="${C.prop}"/>`,
-      pf: S => ln(S.armF.e, [331, 88], 4, C.band) + ln(S.armN.e, [331, 88], 4, C.band),
-      glow: ["back", "delt", "arm"], ge: 1,
+      // rear view facing the door so high-wide elbows, external rotation and working upper back are clearly visible
+      v: "r",
+      a: {c: [200, 150], fl: [184, 254], fr: [216, 254], armL: [94, 94], armR: [94, 94], hab: 16, armsBehind: true},
+      b: {c: [200, 150], fl: [184, 254], fr: [216, 254], armL: [95, 174], armR: [95, 174], hab: 90, armsBehind: true},
+      pb: () => `<rect x="146" y="16" width="108" height="${G - 16}" rx="3" fill="#e9e2d8" stroke="#d5cabd" stroke-width="3"/><rect x="195" y="74" width="10" height="10" rx="2" fill="${C.prop}"/>`,
+      pm: S => ln(S.aL.e, [200, 79], 4, C.band) + ln(S.aR.e, [200, 79], 4, C.band),
+      glow: ["upperback", "delt"], ge: 1,
+      inset: {
+        a: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], arm: [92, 92], arm2: [88, 88], as: 1, fs: 1},
+        b: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], arm: [92, 174], arm2: [88, 170], as: 0.35, fs: 2.3},
+        pb: () => `<rect x="332" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="326" y="76" width="10" height="12" rx="2" fill="${C.prop}"/>`,
+        pf: S => ln(S.armN.e, [331, 82], 5, C.band)
+      },
+      insetAt: [262, 168],
       tm: [1.1, 0.7, 1.9, 0.4], tl: ["Pull toward your face, elbows high", "Squeeze shoulder blades back", "Return slowly", ""]
     },
     "Renegade row": {
-      a: {...plank(78, 246, 18.9), hd: [236, 256], hd2: [232, 256], h: 4, ab: -1},
-      b: {...plank(78, 246, 18.9), hd: [194, 214], hd2: [232, 256], h: 4, ab: -1},
+      a: {...plank(78, 246, 18.9), hd: [238, 256], hd2: [224, 256], h: 4, ab: -1},
+      b: {...plank(78, 246, 18.9), hd: [204, 210], hd2: [224, 256], h: 4, ab: -1},
       pb: () => mat(),
       pf: S => db(S.armF.e, 0, 1.0) + db(S.armN.e, 0, 1.05),
       glow: ["core", "lat", "arm"], ge: 1,
@@ -1123,11 +1132,12 @@ const FIG = (function () {
       tl: ["March tall, don't lean", "March tall, don't lean", "March tall, don't lean", "March tall, don't lean"]
     },
     "Split-stance band chest press": {
-      a: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, hd: [202, 114], hd2: [198, 114], ab: -1},
-      b: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, hd: [262, 104], hd2: [258, 104], ab: -1},
-      pb: S => `<rect x="44" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="54" y="102" width="10" height="12" rx="2" fill="${C.prop}"/>` +
-        ln([60, 108], S.armF.e, 4, C.band),
-      pf: S => ln([60, 108], S.armN.e, 4, C.band),
+      // elbows pulled clearly back behind ribs at 45° (foreshortened upper arm, horizontal forearm), pressing straight forward
+      a: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, arm: [-62, 92], arm2: [-56, 90], as: 0.68, fs: 1.47},
+      b: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, arm: [88, 90], arm2: [84, 88], as: 1, fs: 1},
+      pb: S => `<rect x="44" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="54" y="108" width="10" height="12" rx="2" fill="${C.prop}"/>` +
+        ln([60, 114], S.armF.e, 4, C.band),
+      pf: S => ln([60, 114], S.armN.e, 4, C.band),
       glow: ["chest", "arm", "core"], ge: 1,
       tm: [1.1, 0.5, 2.0, 0.4], tl: ["Press straight forward", "Squeeze your chest", "Return slowly, core tight", ""]
     }
