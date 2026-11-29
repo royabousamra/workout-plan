@@ -62,10 +62,18 @@ def encode_image(path, size):
 
 
 def validate_content(ex_js, prog_js, fig_js):
-    defined_ex = set(re.findall(r'^  "([^"]+)": \{', ex_js, re.M))
+    ex_blocks = dict(re.findall(r'^  "([^"]+)": \{([^\n]+)', ex_js, re.M))
+    defined_ex = set(ex_blocks.keys())
     used_ex = set(re.findall(r'ex:"([^"]+)"', prog_js))
     defined_anim = set(re.findall(r'^    "([^"]+)": \{', fig_js, re.M))
-    img_ids = sorted(set(re.findall(r'img:"([^"]+)"', ex_js)))
+    # Only inline photo sets for exercises actually used in programs
+    img_ids = sorted(set(
+        m.group(1)
+        for name in used_ex
+        if name in ex_blocks
+        for m in [re.search(r'img:"([^"]+)"', ex_blocks[name])]
+        if m
+    ))
 
     errors = []
     missing_ex = sorted(used_ex - defined_ex)

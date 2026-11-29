@@ -899,8 +899,10 @@ function show(pushHistory, silent){
       info += `<details class="whist"><summary>Weight history (${hist.length})</summary><ul>` +
         hist.map(x => `<li><b>${esc(x.w)}</b> <span>· ${niceDate(x.date)}</span></li>`).join("") + `</ul></details>`;
     }
-    const video = `<div class="vrow"><a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ex.vid}"><span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${ex.vid}/hqdefault.jpg" alt="" onerror="this.parentNode.style.display='none'"><span class="play">▶</span></span><span class="vtxt"><b>Watch a tutorial video</b><small>Opens YouTube</small></span></a>` +
-      `<a class="more" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.vq)}">More videos for this exercise</a></div>`;
+    const video = ex.vid
+      ? `<div class="vrow"><a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ex.vid}"><span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${ex.vid}/hqdefault.jpg" alt="" onerror="this.parentNode.style.display='none'"><span class="play">▶</span></span><span class="vtxt"><b>Watch a tutorial video</b><small>Opens YouTube</small></span></a>` +
+        `<a class="more" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.vq)}">More videos for this exercise</a></div>`
+      : `<div class="vrow"><a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.vq)}"><span class="vthumb"><span class="play">▶</span></span><span class="vtxt"><b>Watch tutorial videos</b><small>Searches YouTube for form guides</small></span></a></div>`;
     h = WIDE.matches ? `<div class="colL">${media}${video}</div><div class="colR">${head}${info}</div>` : head + media + info + video;
     $("card").className = "card split";
     if (!a.weights) a.weights = {};

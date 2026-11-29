@@ -171,7 +171,8 @@ const FIG = (function () {
       upperback: [[S.sc[0], S.sc[1] + 13, 27]],
       chest: [[S.sc[0] - 11, S.sc[1] + 15, 15], [S.sc[0] + 11, S.sc[1] + 15, 15]],
       innerL: [[mid(S.hl, S.lL.j, 0.5)[0] + 8, mid(S.hl, S.lL.j, 0.5)[1], 15]],
-      oblique: [[...mid(S.sr, S.hr, 0.55), 17]]
+      oblique: [[...mid(S.sr, S.hr, 0.55), 17]],
+      obliqueL: [[...mid(S.sl, S.hl, 0.55), 17]]
     };
   }
   function drawFR(ex, P, rear) {
@@ -463,6 +464,59 @@ const FIG = (function () {
       pf: S => db([(S.aL.e[0] + S.aR.e[0]) / 2, (S.aL.e[1] + S.aR.e[1]) / 2 + 9], 90),
       glow: ["thigh", "hipj"],
       tl: ["Sit back into one hip, other leg straight", "Push through your heel to the middle", "Now the other side", "Push through your heel to the middle"]
+    },
+
+    // ---- high-efficiency compound upgrades ----
+    "Dumbbell curl-to-press": {
+      v: "f",
+      seq: [
+        {c: [200, 150], fl: [184, 254], fr: [216, 254], hl: [164, 154], hr: [236, 154], al: 1, ar: -1},
+        {c: [200, 150], fl: [184, 254], fr: [216, 254], hl: [168, 88], hr: [232, 88], al: 1, ar: -1},
+        {c: [200, 150], fl: [184, 254], fr: [216, 254], hl: [174, 25], hr: [226, 25], al: 1, ar: -1},
+        {c: [200, 150], fl: [184, 254], fr: [216, 254], hl: [168, 88], hr: [232, 88], al: 1, ar: -1}
+      ],
+      segT: [1.1, 1.0, 1.1, 1.2], segH: [0.25, 0.35, 0.2, 0.35],
+      pf: S => db(S.aL.e, 0, 1) + db(S.aR.e, 0, 1),
+      glow: ["arm", "delt"],
+      tl: ["Curl to your shoulders", "Press straight overhead", "Lower to your shoulders", "Lower slowly to your sides"]
+    },
+    "Band face pull": {
+      a: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], hd: [212, 92], hd2: [208, 92], ab: -1, as: 0.98},
+      b: {hip: [152, 153], t: -3, h: 3, f: [166, 254], f2: [140, 254], hd: [164, 80], hd2: [160, 82], ab: -1, as: 0.8},
+      pb: () => `<rect x="332" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="326" y="82" width="10" height="12" rx="2" fill="${C.prop}"/>`,
+      pf: S => ln(S.armF.e, [331, 88], 4, C.band) + ln(S.armN.e, [331, 88], 4, C.band),
+      glow: ["back", "delt", "arm"], ge: 1,
+      tm: [1.1, 0.7, 1.9, 0.4], tl: ["Pull toward your face, elbows high", "Squeeze shoulder blades back", "Return slowly", ""]
+    },
+    "Renegade row": {
+      a: {...plank(78, 246, 18.9), hd: [236, 256], hd2: [232, 256], h: 4, ab: -1},
+      b: {...plank(78, 246, 18.9), hd: [194, 214], hd2: [232, 256], h: 4, ab: -1},
+      pb: () => mat(),
+      pf: S => db(S.armF.e, 0, 1.0) + db(S.armN.e, 0, 1.05),
+      glow: ["core", "lat", "arm"], ge: 1,
+      tm: [1.0, 0.5, 1.8, 0.5], tl: ["Row elbow to hip, keep hips square", "Squeeze, no twisting", "Lower with control", ""]
+    },
+    "Suitcase march": {
+      v: "f",
+      seq: [
+        {c: [200, 150], fl: [186, 254], fr: [214, 254], hl: [164, 152], hr: [232, 154], al: -1, ar: 1},
+        {c: [200, 150], fl: [186, 218], fr: [214, 254], kL: [0.65, 0.85], hl: [164, 152], hr: [232, 154], al: -1, ar: 1},
+        {c: [200, 150], fl: [186, 254], fr: [214, 254], hl: [164, 152], hr: [232, 154], al: -1, ar: 1},
+        {c: [200, 150], fl: [186, 254], fr: [214, 218], kR: [0.65, 0.85], hl: [164, 152], hr: [232, 154], al: -1, ar: 1}
+      ],
+      segT: 0.55, segH: 0.15,
+      pf: S => db(S.aR.e, 0, 1.15),
+      glow: ["obliqueL", "hipj"],
+      tl: ["March tall, don't lean", "March tall, don't lean", "March tall, don't lean", "March tall, don't lean"]
+    },
+    "Split-stance band chest press": {
+      a: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, hd: [202, 114], hd2: [198, 114], ab: -1},
+      b: {hip: [192, 160], t: 7, h: -5, f: [224, 254], f2: [154, 252], fa2: 45, hd: [262, 104], hd2: [258, 104], ab: -1},
+      pb: S => `<rect x="44" y="14" width="14" height="${G - 14}" fill="${C.wood}"/><rect x="54" y="102" width="10" height="12" rx="2" fill="${C.prop}"/>` +
+        ln([60, 108], S.armF.e, 4, C.band),
+      pf: S => ln([60, 108], S.armN.e, 4, C.band),
+      glow: ["chest", "arm", "core"], ge: 1,
+      tm: [1.1, 0.5, 2.0, 0.4], tl: ["Press straight forward", "Squeeze your chest", "Return slowly, core tight", ""]
     }
   };
 

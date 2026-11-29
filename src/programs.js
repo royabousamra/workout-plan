@@ -3,62 +3,62 @@
 // tip = a note for this day, bone = what the move loads (bone day), wkey = separate "what you used" memory.
 const PROGRAMS = {
   "3": {name:"3-Day", schedule:"for example Mon / Wed / Fri", days:[
-    {key:"Day 1", title:"Full body A", sub:"Squat, row, push, hinge, arms", steps:[
+    {key:"Day 1", title:"Full body A", sub:"Squat, row, push, hinge, triceps, core+back", steps:[
       {label:"1A", ex:"Goblet squat", dose:"3 × 10–12", sets:3, with:"1B"},
       {label:"1B", ex:"Staggered-stance one-arm row", dose:"3 × 10–12 per side", sets:3, with:"1A"},
       {label:"2A", ex:"Knee push-up", dose:"3 × 6–12", sets:3, with:"2B"},
       {label:"2B", ex:"Dumbbell Romanian deadlift", dose:"3 × 10–12", sets:3, with:"2A"},
       {label:"3A", ex:"Overhead triceps extension", dose:"3 × 12–15", sets:3, with:"3B"},
       {label:"3B", ex:"Band lat pulldown", dose:"3 × 10–12", sets:3, with:"3A"},
-      {label:"Finisher", ex:"Plank", dose:"2 × 20–40 sec", sets:2}]},
-    {key:"Day 2", title:"Full body B", sub:"Lunge, row, press, glutes, back", steps:[
+      {label:"Finisher", ex:"Renegade row", dose:"2 × 6–8 per side", sets:2}]},
+    {key:"Day 2", title:"Full body B", sub:"Lunge, row, curl-to-press, glutes, face pull, core", steps:[
       {label:"1A", ex:"Reverse lunge", dose:"3 × 8–10 per leg", sets:3, with:"1B"},
       {label:"1B", ex:"Bent-over two-arm dumbbell row", dose:"3 × 10–12", sets:3, with:"1A"},
-      {label:"2A", ex:"Dumbbell overhead press", dose:"3 × 8–12", sets:3, with:"2B"},
+      {label:"2A", ex:"Dumbbell curl-to-press", dose:"3 × 8–12", sets:3, with:"2B"},
       {label:"2B", ex:"Glute bridge with band", dose:"3 × 12–15", sets:3, with:"2A"},
-      {label:"3A", ex:"Reverse fly", dose:"3 × 12–15", sets:3, with:"3B"},
+      {label:"3A", ex:"Band face pull", dose:"3 × 12–15", sets:3, with:"3B"},
       {label:"3B", ex:"Close-grip floor press", dose:"3 × 10–12", sets:3, with:"3A"},
-      {label:"Finisher", ex:"Dead bug", dose:"2 × 8 per side", sets:2}]},
-    {key:"Day 3", title:"Full body C", sub:"Wide squat, pulldown, triceps push-up, back", steps:[
-      {label:"1A", ex:"Sumo goblet squat", dose:"3 × 10–12", sets:3, with:"1B"},
+      {label:"Finisher", ex:"Suitcase march", dose:"2 × 30–40 sec per side", sets:2}]},
+    {key:"Day 3", title:"Full body C", sub:"Thruster, pulldown, triceps push-up, hinge, lateral lunge", steps:[
+      {label:"1A", ex:"Dumbbell thruster", dose:"3 × 8–12", sets:3, with:"1B"},
       {label:"1B", ex:"Band lat pulldown", dose:"3 × 10–12", sets:3, with:"1A"},
       {label:"2A", ex:"Close-grip push-up", dose:"3 × 8–12", sets:3, with:"2B"},
       {label:"2B", ex:"Dumbbell Romanian deadlift", dose:"3 × 10–12", sets:3, with:"2A"},
       {label:"3A", ex:"Staggered-stance one-arm row", dose:"3 × 8–12 per side", sets:3, with:"3B"},
-      {label:"3B", ex:"Lateral band walk", dose:"2 × 15 steps per side", sets:2, with:"3A"},
+      {label:"3B", ex:"Lateral lunge", dose:"3 × 8–10 per side", sets:3, with:"3A"},
       {label:"Finisher", ex:"Farmer's march", dose:"3 × 30–45 sec", sets:3}]}
   ]},
   "4": {name:"4-Day", schedule:"for example Mon / Tue / Thu / Fri", days:[
-    {key:"Day 1", title:"Upper A", sub:"Pulldown, push-up, row, press, triceps", steps:[
+    {key:"Day 1", title:"Upper A", sub:"Pulldown, push-up, row, curl-to-press, triceps, face pull", steps:[
       {label:"1A", ex:"Band lat pulldown", dose:"3 × 10–12", sets:3, with:"1B"},
       {label:"1B", ex:"Knee push-up", dose:"3 × 6–12", sets:3, with:"1A"},
       {label:"2A", ex:"Staggered-stance one-arm row", dose:"3 × 10–12 per side", sets:3, with:"2B"},
-      {label:"2B", ex:"Dumbbell overhead press", dose:"3 × 8–12", sets:3, with:"2A"},
+      {label:"2B", ex:"Dumbbell curl-to-press", dose:"3 × 8–12", sets:3, with:"2A"},
       {label:"3A", ex:"Overhead triceps extension", dose:"3 × 12–15", sets:3, with:"3B"},
-      {label:"3B", ex:"Band pull-apart", dose:"3 × 15–20", sets:3, with:"3A"},
-      {label:"Finisher", ex:"Farmer's march", dose:"3 × 30–45 sec", sets:3}]},
-    {key:"Day 2", title:"Lower A", sub:"Squat, bridge, hinge, lunge, core", steps:[
+      {label:"3B", ex:"Band face pull", dose:"3 × 12–15", sets:3, with:"3A"},
+      {label:"Finisher", ex:"Renegade row", dose:"2 × 6–8 per side", sets:2}]},
+    {key:"Day 2", title:"Lower A", sub:"Squat, bridge, hinge, lateral lunge, lunge, suitcase carry", steps:[
       {label:"1A", ex:"Goblet squat", dose:"3 × 10–12", sets:3, with:"1B"},
       {label:"1B", ex:"Glute bridge with band", dose:"3 × 12–15", sets:3, with:"1A"},
       {label:"2A", ex:"Dumbbell Romanian deadlift", dose:"3 × 10–12", sets:3, with:"2B"},
-      {label:"2B", ex:"Lateral band walk", dose:"2 × 15 steps per side", sets:2, with:"2A"},
+      {label:"2B", ex:"Lateral lunge", dose:"3 × 8–10 per side", sets:3, with:"2A"},
       {label:"3A", ex:"Reverse lunge", dose:"3 × 8–10 per leg", sets:3, with:"3B"},
       {label:"3B", ex:"Dead bug", dose:"2 × 8 per side", sets:2, with:"3A"},
-      {label:"Finisher", ex:"Plank", dose:"2 × 20–40 sec", sets:2}]},
-    {key:"Day 3", title:"Upper B", sub:"Row, push-up, pulldown, triceps, rear delts", steps:[
+      {label:"Finisher", ex:"Suitcase march", dose:"2 × 30–40 sec per side", sets:2}]},
+    {key:"Day 3", title:"Upper B", sub:"Row, close-grip push-up, pulldown, floor press, face pull, triceps", steps:[
       {label:"1A", ex:"Bent-over two-arm dumbbell row", dose:"3 × 10–12", sets:3, with:"1B"},
       {label:"1B", ex:"Close-grip push-up", dose:"3 × 6–12", sets:3, with:"1A"},
       {label:"2A", ex:"Band lat pulldown", dose:"3 × 10–12", sets:3, with:"2B"},
       {label:"2B", ex:"Close-grip floor press", dose:"3 × 10–12", sets:3, with:"2A"},
-      {label:"3A", ex:"Reverse fly", dose:"3 × 12–15", sets:3, with:"3B"},
+      {label:"3A", ex:"Band face pull", dose:"3 × 12–15", sets:3, with:"3B"},
       {label:"3B", ex:"Overhead triceps extension", dose:"3 × 12–15", sets:3, with:"3A"},
       {label:"Finisher", ex:"Farmer's march", dose:"3 × 30–45 sec", sets:3}]},
-    {key:"Day 4", title:"Lower B", sub:"Split squat, single-leg hinge, thruster, inner thighs, core", steps:[
+    {key:"Day 4", title:"Lower B", sub:"Split squat, suitcase core, single-leg RDL, lateral lunge, sumo squat", steps:[
       {label:"1A", ex:"Split squat", dose:"3 × 8–10 per leg", sets:3, with:"1B"},
-      {label:"1B", ex:"Side plank", dose:"2 × 20–30 sec per side", sets:2, with:"1A"},
+      {label:"1B", ex:"Suitcase march", dose:"2 × 30 sec per side", sets:2, with:"1A"},
       {label:"2A", ex:"Single-leg Romanian deadlift", dose:"3 × 8 per leg", sets:3, with:"2B"},
-      {label:"2B", ex:"Band hip adduction", dose:"2 × 12–15 per side", sets:2, with:"2A"},
-      {label:"3A", ex:"Dumbbell thruster", dose:"3 × 10–12", sets:3, with:"3B"},
+      {label:"2B", ex:"Lateral lunge", dose:"3 × 8–10 per side", sets:3, with:"2A"},
+      {label:"3A", ex:"Sumo goblet squat", dose:"3 × 10–12", sets:3, with:"3B"},
       {label:"3B", ex:"Single-leg glute bridge", dose:"3 × 10 per side", sets:3, with:"3A"},
       {label:"Finisher", ex:"Bird dog", dose:"2 × 8 per side", sets:2}]}
   ]},
@@ -78,10 +78,10 @@ const PROGRAMS = {
         tip:"<b>Front and back of the bra line in one move:</b> chest, lats and the muscle along the side of your ribs."},
       {label:"2B", ex:"Staggered-stance one-arm row", dose:"3 × 10–12 per side", sets:3, with:"2A",
         tip:"<b>Pull toward your hip, not your armpit.</b> Driving the elbow back past your ribs works the lat, the bra-line muscle, more than the upper back."},
-      {label:"3A", ex:"Band chest fly", dose:"3 × 12–15", sets:3, with:"3B",
-        tip:"<b>Move your door anchor down to chest height</b> for this one."},
-      {label:"3B", ex:"Reverse fly", dose:"3 × 12–15", sets:3, with:"3A",
-        tip:"<b>Posture muscles.</b> Strong rear shoulders and mid-back hold your shoulders back, which lifts your chest in front and smooths the bra line behind."},
+      {label:"3A", ex:"Split-stance band chest press", dose:"3 × 10–12", sets:3, with:"3B",
+        tip:"<b>Move your door anchor to chest height</b> for this pair — both 3A and 3B use the exact same anchor spot (just turn around)."},
+      {label:"3B", ex:"Band face pull", dose:"3 × 12–15", sets:3, with:"3A",
+        tip:"<b>Posture muscles:</b> turn to face the door using the same chest-height anchor. Hits rear shoulders, mid-back, rotator cuff and biceps."},
       {label:"Finisher", ex:"Knee push-up", dose:"2 × as many as you can", sets:2,
         how:"Do as many clean reps as you can, rest 60 seconds, then go again. End a set when your hips start to sag.",
         tip:"<b>Push the floor away at the top</b> so your shoulder blades spread apart. That works the muscle along the side of your ribs, under your arm."}]},
