@@ -488,6 +488,8 @@ const FIG = (function () {
   }
 
   // ---------- rendering ----------
+  const escXml = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  let gradSeq = 0;
   function compose(key, st) {
     const ex = ANIM[key];
     const P = poseOf(ex, st);
@@ -495,9 +497,10 @@ const FIG = (function () {
     const u = st.seq ? 0.5 : st.u;
     const eff = (ex.seq || ex.ge == null || ex.ge === 0.5) ? 0.5 : (ex.ge === 1 ? u : 1 - u);
     const op = f1(0.2 + 0.6 * eff);
+    const gid = "gl" + (++gradSeq);
     let g = "";
     (ex.glow || []).forEach(n => (r.anchors[n] || []).forEach(a => {
-      g += `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${a[2]}" fill="url(#gl)" opacity="${op}"/>`;
+      g += `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${a[2]}" fill="url(#${gid})" opacity="${op}"/>`;
     }));
     let inset = "";
     if (ex.inset) {
@@ -507,8 +510,8 @@ const FIG = (function () {
         `<g transform="translate(${at[0]} ${at[1]}) scale(0.28)"><rect width="400" height="290" rx="30" fill="#fff" stroke="#e2d6cc" stroke-width="6"/>` +
         `<line x1="10" x2="390" y1="${G}" y2="${G}" stroke="#d3c5ba" stroke-width="5"/>${ri.svg}</g>`;
     }
-    const label = st.label ? `<text x="30" y="30" font-size="14" font-weight="700" fill="#7a6f68" font-family="-apple-system,Segoe UI,Roboto,sans-serif">${st.label}</text>` : "";
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 8 360 272" role="img"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".9"/><stop offset="55%" stop-color="#ff5a3c" stop-opacity=".4"/><stop offset="100%" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient></defs>` +
+    const label = st.label ? `<text x="30" y="30" font-size="14" font-weight="700" fill="#7a6f68" font-family="-apple-system,Segoe UI,Roboto,sans-serif">${escXml(st.label)}</text>` : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 8 360 272" role="img" aria-label="${escXml(key)} demonstration"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".9"/><stop offset="55%" stop-color="#ff5a3c" stop-opacity=".4"/><stop offset="100%" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient></defs>` +
       `<rect width="400" height="290" fill="${C.bg}"/><rect y="${G}" width="400" height="28" fill="${C.floor}"/><line x1="0" x2="400" y1="${G}" y2="${G}" stroke="#d3c5ba" stroke-width="2"/>` +
       r.svg + g + inset + label + `</svg>`;
   }
@@ -521,20 +524,49 @@ const FIG = (function () {
   }
   const renderAt = (key, sec) => compose(key, stateAt(ANIM[key], sec));
 
-  function mount(el, key) {
-    let raf = 0, playing = true, elapsed = 0, last = null;
-    function frame(ts) {
-      if (last !== null && playing) elapsed += (ts - last) / 1000;
-      last = ts;
-      el.innerHTML = renderAt(key, elapsed);
+  function mount(el, key, opts) {
+    const startPlaying = !(opts && opts.paused);
+    let raf = 0, playing = startPlaying, visible = true, elapsed = 0, last = null, lastDraw = 0, destroyed = false;
+    const MIN_FRAME_MS = 33; // ~30fps is plenty smooth for slow strength demos and saves battery on 120Hz screens
+
+    function stopLoop() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      last = null;
+    }
+    function startLoop() {
+      if (destroyed || raf || !playing || !visible || (typeof document !== "undefined" && document.hidden)) return;
+      last = null;
       raf = requestAnimationFrame(frame);
     }
+    function frame(ts) {
+      raf = 0;
+      if (destroyed || !playing || !visible || (typeof document !== "undefined" && document.hidden)) { last = null; return; }
+      if (last !== null) elapsed += Math.min((ts - last) / 1000, 0.1);
+      last = ts;
+      if (!lastDraw || ts - lastDraw >= MIN_FRAME_MS) {
+        el.innerHTML = renderAt(key, elapsed);
+        lastDraw = ts;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function onVis() {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    }
+    if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVis);
     el.innerHTML = renderAt(key, 0);
-    raf = requestAnimationFrame(frame);
+    if (playing) startLoop();
+
     return {
-      toggle() { playing = !playing; return playing; },
+      toggle() { playing = !playing; if (playing) startLoop(); else stopLoop(); return playing; },
+      setPlaying(p) { playing = !!p; if (playing) startLoop(); else stopLoop(); return playing; },
+      setVisible(v) { visible = !!v; if (visible) startLoop(); else stopLoop(); },
       isPlaying() { return playing; },
-      destroy() { cancelAnimationFrame(raf); }
+      destroy() {
+        destroyed = true;
+        stopLoop();
+        if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVis);
+      }
     };
   }
 

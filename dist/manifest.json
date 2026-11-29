@@ -1,0 +1,17 @@
+{
+  "name": "My Strength Plan",
+  "short_name": "Strength Plan",
+  "description": "Guided 3-day and 4-day home strength plan with animated form demos and offline check-in tracking.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f4",
+  "theme_color": "#c4553a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
