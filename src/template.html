@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf7f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191614" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f7f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1618" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c4553a'/%3E%3Cpath d='M16 32h32M12 24v16M18 20v24M46 20v24M52 24v16' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M16 32h32M12 24v16M18 20v24M46 20v24M52 24v16' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>My 3-Day Strength Plan</title>
 <style>
 /*STYLES_CSS*/
@@ -21,9 +21,12 @@
         <h1 id="title">My Strength Plan</h1>
         <p class="sub" id="subtitle"></p>
       </div>
-      <div class="seg" id="progseg" role="group" aria-label="Days per week">
-        <button data-prog="3">3 days / week</button>
-        <button data-prog="4">4 days / week</button>
+      <div class="headctrl">
+        <div class="seg" id="progseg" role="group" aria-label="Days per week">
+          <button data-prog="3">3 days / week</button>
+          <button data-prog="4">4 days / week</button>
+        </div>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle light or dark mode" title="Toggle light/dark theme">🌙</button>
       </div>
     </div>
 
@@ -137,7 +140,7 @@
       <div class="topnav" id="topnav"><button class="btn ghost" id="prevT">Back</button><button class="btn primary" id="nextT">Next</button></div>
     </div>
     <div class="bar"><i id="bar"></i></div>
-    <div class="count" id="count"></div>
+    <div class="countrow"><div class="count" id="count"></div><span class="setstat" id="setstat" hidden></span></div>
     <div class="stepbar" id="stepbar"></div>
     <div class="timerbar" id="timerbar" hidden></div>
 

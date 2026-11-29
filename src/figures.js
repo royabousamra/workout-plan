@@ -4,9 +4,9 @@
 const FIG = (function () {
   const G = 262;                                   // floor line
   const L = {th: 52, sh: 52, to: 60, nk: 10, hd: 15, ua: 34, fa: 33, ft: 18};
-  const C = {shirt: "#c4553a", skin: "#e9bb9a", skinF: "#f1d0b9", pants: "#3b3849", pantsF: "#7b788c",
-             shoe: "#2b2420", hair: "#2b2420", prop: "#4b4650", mat: "#e6d9cf", floor: "#e9dfd6", bg: "#f7f1ec",
-             band: "#2f9e6b", bandR: "#d9433a", wood: "#d9b684", woodD: "#b8925b"};
+  const C = {shirt: "#0f766e", skin: "#e9bb9a", skinF: "#f1d0b9", pants: "#333d47", pantsF: "#737f8c",
+             shoe: "#1c282b", hair: "#1f2528", prop: "#434d54", mat: "#d6e4e4", floor: "#e3eded", bg: "#f2f7f7",
+             band: "#229668", bandR: "#d9433a", wood: "#d9b684", woodD: "#b8925b"};
   const rad = d => d * Math.PI / 180;
   const lerp = (a, b, u) => a + (b - a) * u;
   const f1 = n => Math.round(n * 10) / 10;

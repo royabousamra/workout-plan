@@ -21,7 +21,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 
 ICON_SVG = (
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>"
-    "<rect width='512' height='512' rx='112' fill='#c4553a'/>"
+    "<rect width='512' height='512' rx='112' fill='#0f766e'/>"
     "<path d='M128 256h256M96 192v128M144 160v192M368 160v192M416 192v128'"
     " stroke='#fff' stroke-width='40' stroke-linecap='round'/>"
     "</svg>\n"
@@ -109,8 +109,8 @@ def write_pwa_assets(html_bytes):
         "description": "Guided 3-day and 4-day home strength plan with animated form demos and offline check-in tracking.",
         "start_url": "./",
         "display": "standalone",
-        "background_color": "#faf7f4",
-        "theme_color": "#c4553a",
+        "background_color": "#f3f7f7",
+        "theme_color": "#0f766e",
         "icons": [
             {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
         ],

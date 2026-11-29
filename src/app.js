@@ -164,15 +164,19 @@ function renderTimer(){
   const s = curDay().steps[idx];
   el.hidden = false;
   if (timer.state === "ready"){
+    const pct = Math.max(0, Math.min(100, (timer.readyRem / 3) * 100));
     el.className = "timerbar running";
-    el.innerHTML = `<div class="tm-left"><span class="tm-clock">0:0${timer.readyRem}</span><span class="tm-lbl">Get ready for ${esc(timer.label)}…</span></div>` +
+    el.innerHTML = `<i class="tm-prog" style="width:${pct.toFixed(1)}%"></i>` +
+      `<div class="tm-left"><span class="tm-clock">0:0${timer.readyRem}</span><span class="tm-lbl">Get ready for ${esc(timer.label)}…</span></div>` +
       `<div class="tm-btns"><button class="tm-btn" id="tm-stop">Cancel</button></div>`;
     $("tm-stop").onclick = () => stopTimer(true);
     return;
   }
   if (timer.state === "running"){
+    const pct = timer.total ? Math.max(0, Math.min(100, (timer.rem / timer.total) * 100)) : 0;
     el.className = "timerbar running";
-    el.innerHTML = `<div class="tm-left"><span class="tm-clock">${fmtSec(timer.rem)}</span><span class="tm-lbl">${esc(timer.label)}</span></div>` +
+    el.innerHTML = `<i class="tm-prog" style="width:${pct.toFixed(1)}%"></i>` +
+      `<div class="tm-left"><span class="tm-clock">${fmtSec(timer.rem)}</span><span class="tm-lbl">${esc(timer.label)}</span></div>` +
       `<div class="tm-btns"><button class="tm-btn" id="tm-plus">+15s</button><button class="tm-btn" id="tm-stop">Stop</button></div>`;
     $("tm-plus").onclick = () => { timer.endAt += 15000; timer.total += 15; timer.rem += 15; renderTimer(); };
     $("tm-stop").onclick = () => stopTimer(true);
@@ -180,7 +184,8 @@ function renderTimer(){
   }
   if (timer.state === "done"){
     el.className = "timerbar done";
-    el.innerHTML = `<div class="tm-left"><span class="tm-clock">0:00</span><span class="tm-lbl">${esc(timer.label)} done ✓</span></div>` +
+    el.innerHTML = `<i class="tm-prog" style="width:100%"></i>` +
+      `<div class="tm-left"><span class="tm-clock">0:00</span><span class="tm-lbl">${esc(timer.label)} done ✓</span></div>` +
       `<div class="tm-btns"><button class="tm-btn go" id="tm-again">Again (${timer.total}s)</button><button class="tm-btn" id="tm-stop">Dismiss</button></div>`;
     $("tm-again").onclick = () => startTimer(timer.total, timer.mode, timer.label, timer.mode === "hold");
     $("tm-stop").onclick = () => stopTimer(true);
@@ -299,13 +304,16 @@ function renderHome(){
   daysEl.className = "days n" + n; daysEl.innerHTML = "";
   P.days.forEach((d, i) => {
     const last = sortedLog().find(e => e.kind === "workout" && e.prog === S.program && e.day === i);
+    const inProg = !!(a && a.prog === S.program && a.day === i);
+    const isNext = i === nu && !(a && a.prog === S.program);
     let badge = "";
-    if (a && a.prog === S.program && a.day === i) badge = `<span class="badge prog">In progress</span>`;
+    if (inProg) badge = `<span class="badge prog">In progress</span>`;
     else if (i === nu) badge = `<span class="badge next">Next up</span>`;
+    const cta = inProg ? "Continue →" : (isNext ? "Start workout →" : "Start →");
     const b = document.createElement("button");
-    b.className = "day" + (i === nu && !(a && a.prog === S.program) ? " isnext" : "");
-    b.innerHTML = `<div class="k">${d.key}${badge}</div><div class="t">${d.title}</div><div class="m">${d.sub} &middot; ${d.steps.length - 1} exercises + warm-up</div>` +
-      `<div class="lastdone">${last ? "Last done: " + niceDate(last.date) : "Not done yet"}</div>`;
+    b.className = "day" + (isNext ? " isnext" : "");
+    b.innerHTML = `<div class="k">${d.key}${badge}</div><div class="t">${d.title}</div><div class="m">${d.sub} &middot; ${d.steps.length - 1} exercises</div>` +
+      `<div class="dayfoot"><span class="lastdone">${last ? "Last: " + niceDate(last.date) : "Not done yet"}</span><span class="daycta">${cta}</span></div>`;
     b.onclick = () => startDay(i, S.program, true);
     daysEl.appendChild(b);
   });
@@ -314,11 +322,12 @@ function renderHome(){
   const spEl = $("specials"); spEl.innerHTML = "";
   PROGRAMS[SPECIAL].days.forEach((d, i) => {
     const last = sortedLog().find(e => e.kind === "workout" && e.prog === SPECIAL && e.day === i);
-    const badge = a && a.prog === SPECIAL && a.day === i ? `<span class="badge prog">In progress</span>` : "";
+    const inProg = !!(a && a.prog === SPECIAL && a.day === i);
+    const badge = inProg ? `<span class="badge prog">In progress</span>` : "";
     const b = document.createElement("button");
     b.className = "day sp";
-    b.innerHTML = `<div class="k">Special day &middot; ${d.key}${badge}</div><div class="t">${d.title}</div><div class="m">${d.sub} &middot; ${d.steps.length - 1} exercises + warm-up</div>` +
-      `<div class="lastdone">${last ? "Last done: " + niceDate(last.date) : "Not done yet"}</div>`;
+    b.innerHTML = `<div class="k">Special day &middot; ${d.key}${badge}</div><div class="t">${d.title}</div><div class="m">${d.sub} &middot; ${d.steps.length - 1} exercises</div>` +
+      `<div class="dayfoot"><span class="lastdone">${last ? "Last: " + niceDate(last.date) : "Not done yet"}</span><span class="daycta">${inProg ? "Continue →" : "Start →"}</span></div>`;
     b.onclick = () => startDay(i, SPECIAL, true);
     spEl.appendChild(b);
   });
@@ -532,7 +541,7 @@ const FB_SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const USER_DOMAIN = "@workout-plan-3a087.firebaseapp.com";
 const LIVE_URL = "https://workout-plan-3a087.web.app";
 const canCloud = /^https?:$/.test(location.protocol);
-const cloud = {user:null, state:"off", at:0, msg:"", conflict:null};
+const cloud = {user:null, state:"off", at:0, msg:"", conflict:null, open:false};
 let fbP = null, fb = null, pushT = null, syncP = null, syncAgain = false;
 
 function getStoredUid(){ try { return localStorage.getItem(UID_KEY) || ""; } catch (e) { return ""; } }
@@ -705,8 +714,8 @@ function renderCloud(){
     $("cl-sync").onclick = () => syncNow();
     signOutBtn($("cl-out"));
     top.className = "cloudtop on" + (bad ? " bad" : "");
-    top.innerHTML = `<span class="ci">☁</span><div class="ct">Signed in as <b>${esc(name)}</b><small>${esc(cloud.state === "error" ? "Sync problem. Your data is safe here." : st)}</small></div>` +
-      `<button class="link" id="ct-sync"${cloud.state === "syncing" ? " disabled" : ""}>Sync</button><button class="link" id="ct-out">Sign out</button>`;
+    top.innerHTML = `<div class="cloudbar"><div class="cloudbar-l"><span class="ci">☁</span><div class="ct">Signed in as <b>${esc(name)}</b><small>${esc(cloud.state === "error" ? "Sync problem. Your data is safe here." : st)}</small></div></div>` +
+      `<div style="display:flex;gap:10px;align-items:center"><button class="link" id="ct-sync"${cloud.state === "syncing" ? " disabled" : ""}>Sync</button><button class="link" id="ct-out">Sign out</button></div></div>`;
     $("ct-sync").onclick = () => syncNow();
     signOutBtn($("ct-out"));
     return;
@@ -715,14 +724,23 @@ function renderCloud(){
     const t = cloud.state === "loading" ? "Signing you in…" : "Offline. Your history is saved here and will sync when you're back online.";
     box.innerHTML = `<p class="pair">${esc(t)}</p>`;
     top.className = "cloudtop on" + (cloud.state === "offline" ? " bad" : "");
-    top.innerHTML = `<span class="ci">☁</span><div class="ct">${esc(t)}</div>`;
+    top.innerHTML = `<div class="cloudbar"><div class="cloudbar-l"><span class="ci">☁</span><div class="ct">${esc(t)}</div></div></div>`;
     return;
   }
   box.innerHTML = `<p class="pair">Back up your history and use it on your phone and computer. Pick a username and password the first time, then sign in with them on each device.</p>` + cloudForm("c");
   wireForm("c"); restore("c");
   top.className = "cloudtop";
-  top.innerHTML = `<div class="ct"><b>☁ Not signed in</b><small>Sign in so your workouts are saved to your account and show up on all your devices.</small></div>` + cloudForm("h");
-  wireForm("h"); restore("h");
+  if (cloud.open || (keep.h && (keep.h[0] || keep.h[2]))){
+    cloud.open = true;
+    top.innerHTML = `<div class="cloudbar"><div class="cloudbar-l"><span class="ci">☁</span><div class="ct"><b>Sync across devices</b><small>Sign in or create an account to back up your history.</small></div></div>` +
+      `<button class="link" type="button" id="ct-toggle">Hide</button></div>` + cloudForm("h");
+    wireForm("h"); restore("h");
+    $("ct-toggle").onclick = () => { cloud.open = false; renderCloud(); };
+  } else {
+    top.innerHTML = `<div class="cloudbar"><div class="cloudbar-l"><span class="ci">☁</span><div class="ct"><b>Sync across devices</b> <span style="color:var(--muted)">&middot; optional backup for phone &amp; desktop</span></div></div>` +
+      `<button class="link" type="button" id="ct-toggle">Sign in</button></div>`;
+    $("ct-toggle").onclick = () => { cloud.open = true; renderCloud(); setTimeout(() => { if ($("h-user")) $("h-user").focus(); }, 20); };
+  }
 }
 function cloudStart(){
   if (!canCloud) return;
@@ -748,6 +766,7 @@ window.addEventListener("online", () => {
 
 // ---------- player ----------
 function cueList(a){ return "<ul class='cues'>" + a.map(c => "<li>" + c + "</li>").join("") + "</ul>"; }
+function stepCueList(a){ return "<ol class='stepcues'>" + a.map(c => "<li>" + c + "</li>").join("") + "</ol>"; }
 
 function stepProgress(d, a, i){
   const s = d.steps[i];
@@ -761,22 +780,40 @@ function stepProgress(d, a, i){
   return {done, total: s.sets || 0};
 }
 
+function pillHtml(d, a, i){
+  const s = d.steps[i], p = stepProgress(d, a, i);
+  const cls = ["steppill"];
+  if (i === idx) cls.push("cur");
+  if (p.total > 0 && p.done >= p.total) cls.push("done");
+  else if (p.done > 0) cls.push("part");
+  const txt = s.warm ? "Warm-up" : (s.label === "Finisher" ? "Finisher" : s.label);
+  const mark = p.total > 0 && p.done >= p.total ? " ✓" : (p.done > 0 && !s.warm ? ` ${p.done}/${p.total}` : "");
+  return `<button type="button" class="${cls.join(" ")}" data-go="${i}" title="${esc(s.warm ? s.title : s.ex)}">${esc(txt)}${mark}</button>`;
+}
+
 function renderStepBar(){
-  const el = $("stepbar");
+  const el = $("stepbar"), stat = $("setstat");
   const d = curDay(), a = A();
-  if (!el || !d || !a){ if (el) el.hidden = true; return; }
+  if (!el || !d || !a){ if (el) el.hidden = true; if (stat) stat.hidden = true; return; }
+  let totalSets = 0; d.steps.forEach(s => totalSets += s.sets || 0);
+  const doneSets = Object.values(a.sets || {}).filter(Boolean).length;
+  if (stat){
+    stat.hidden = idx >= d.steps.length;
+    stat.textContent = `${doneSets} / ${totalSets} sets`;
+  }
   el.hidden = idx >= d.steps.length;
   if (el.hidden) return;
-  el.innerHTML = d.steps.map((s, i) => {
-    const p = stepProgress(d, a, i);
-    const cls = ["steppill"];
-    if (i === idx) cls.push("cur");
-    if (p.total > 0 && p.done >= p.total) cls.push("done");
-    else if (p.done > 0) cls.push("part");
-    const txt = s.warm ? "Warm-up" : (s.label === "Finisher" ? "Finisher" : s.label);
-    const mark = p.total > 0 && p.done >= p.total ? " ✓" : (p.done > 0 && !s.warm ? ` ${p.done}/${p.total}` : "");
-    return `<button type="button" class="${cls.join(" ")}" data-go="${i}" title="${esc(s.warm ? s.title : s.ex)}">${esc(txt)}${mark}</button>`;
-  }).join("");
+  let html = "";
+  for (let i = 0; i < d.steps.length; i++){
+    const s = d.steps[i], nxt = d.steps[i + 1];
+    if (s.with && nxt && nxt.label === s.with){
+      html += `<span class="stepgrp">${pillHtml(d, a, i)}${pillHtml(d, a, i + 1)}</span>`;
+      i++;
+    } else {
+      html += pillHtml(d, a, i);
+    }
+  }
+  el.innerHTML = html;
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { idx = +b.dataset.go; timer.suggested = 0; show(false); });
 }
 
@@ -876,9 +913,9 @@ function show(pushHistory, silent){
     if (imgs.length) media += `<div class="photos">` + imgs.map((u, i) => `<figure><img src="${u}" alt="${esc(s.ex)}, ${esc(cap[i])}"><figcaption>${esc(cap[i])}</figcaption></figure>`).join("") + `</div>`;
     if (ex.photo) media += `<div class="photonote">📷 ${ex.photo}</div>`;
     media += `</div>`;
-    let info = `<h3>How to do it</h3>` + cueList(ex.cues);
-    info += `<div class="tips"><div class="easier"><b>Too hard right now?</b> ${ex.easier}</div>`;
-    if (ex.board) info += `<div class="board"><b>Platform option:</b> ${ex.board}</div>`;
+    let info = `<h3>How to do it</h3>` + stepCueList(ex.cues);
+    info += `<div class="tips"><div class="easier"><b>💡 Too hard right now?</b> ${ex.easier}</div>`;
+    if (ex.board) info += `<div class="board"><b>🪵 Platform option:</b> ${ex.board}</div>`;
     info += `</div>`;
     const timed = parseTimedDose(s.dose);
     if (timed){
@@ -1004,6 +1041,32 @@ document.addEventListener("keydown", e => {
   }
 });
 
+// ---------- theme toggle ----------
+const THEME_KEY = STORE_KEY + ".theme";
+function isDarkNow(){
+  const t = document.documentElement.getAttribute("data-theme");
+  if (t === "dark") return true;
+  if (t === "light") return false;
+  return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function applyTheme(t){
+  if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  const btn = $("theme-btn");
+  if (btn){
+    const dark = isDarkNow();
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  }
+}
+if ($("theme-btn")){
+  $("theme-btn").onclick = () => {
+    const next = isDarkNow() ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  };
+}
+
 // ---------- routing & PWA boot ----------
 function routeFromHash(fromPop){
   const h = location.hash;
@@ -1024,6 +1087,7 @@ function routeFromHash(fromPop){
 window.addEventListener("popstate", () => routeFromHash(true));
 
 (function boot(){
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { applyTheme(null); }
   if (canCloud && "serviceWorker" in navigator){
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
